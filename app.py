@@ -23,7 +23,7 @@ if st.button("اسکرپٹ بنائیں"):
             client = genai.Client(api_key=gemini_key)
             with st.spinner("آپ کی اسکرپٹ تیار کی جا رہی ہے..."):
                 response = client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model="gemini-3.6-flash",
                     contents=f"Write a detailed cartoon script with scenes and dialogues for: {user_idea}"
                 )
                 st.session_state["script_text"] = response.text
