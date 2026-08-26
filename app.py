@@ -41,9 +41,17 @@ if "script_text" in st.session_state:
 
 st.markdown("---")
 
-st.header("2. ویڈیو جنریٹ کریں (Google Veo)")
-video_prompt = st.text_input("ویڈیو کا پرامپٹ لکھیں:")
+st.header("2. ویڈیو جنریٹ کریں (Free AI Video)")
+video_prompt = st.text_input("ویڈیو کا پرامپٹ لکھیں:", value="A cute cartoon character swimming in a pool, 3d animation")
 
 if st.button("ویڈیو بنائیں"):
-    st.warning("⚠️ مفت کریڈٹس ختم ہو چکے ہیں! مزید ویڈیوز بنانے کے لیے پلان اپ گریڈ کریں۔")
-    st.markdown("[👉 $5 Basic Plan خریدیں](#)")
+    if video_prompt:
+        with st.spinner("ویڈیو جنریٹ کی جا رہی ہے، براہِ کرم انتظار کریں..."):
+            # Pollinations AI Free Video API Engine
+            prompt_formatted = video_prompt.replace(" ", "%20")
+            video_url = f"https://image.pollinations.ai/prompt/{prompt_formatted}?model=video&nologo=true"
+            
+            st.success("🎉 آپ کی ویڈیو تیار ہے!")
+            st.video(video_url)
+    else:
+        st.error("براہِ کرم پہلے ویڈیو کا پرامپٹ لکھیں۔")
