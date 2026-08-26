@@ -1,4 +1,5 @@
 import streamlit as st
+import urllib.parse
 from google import genai
 
 st.set_page_config(page_title="Personal AI Agent", layout="wide")
@@ -41,17 +42,18 @@ if "script_text" in st.session_state:
 
 st.markdown("---")
 
-st.header("2. ویڈیو جنریٹ کریں (Free AI Video)")
-video_prompt = st.text_input("ویڈیو کا پرامپٹ لکھیں:", value="A cute cartoon character swimming in a pool, 3d animation")
+st.header("2. AI visual Scene جنریٹ کریں")
+video_prompt = st.text_input("ویڈیو/سین کا سادہ پرامپٹ لکھیں (صرف انگریزی الفاظ):", value="A cute cartoon character swimming in a pool, 3d animation")
 
-if st.button("ویڈیو بنائیں"):
+if st.button("سین کا وژول بنائیں"):
     if video_prompt:
-        with st.spinner("ویڈیو جنریٹ کی جا رہی ہے، براہِ کرم انتظار کریں..."):
-            # Pollinations AI Free Video API Engine
-            prompt_formatted = video_prompt.replace(" ", "%20")
-            video_url = f"https://image.pollinations.ai/prompt/{prompt_formatted}?model=video&nologo=true"
+        with st.spinner("تصویر/سین جنریٹ ہو رہا ہے..."):
+            # URL کو بالکل صحیح فارمیٹ میں ڈھالنے کا طریقہ
+            clean_prompt = urllib.parse.quote(video_prompt)
+            image_url = f"https://image.pollinations.ai/prompt/{clean_prompt}?width=1280&height=720&nologo=true"
             
-            st.success("🎉 آپ کی ویڈیو تیار ہے!")
-            st.video(video_url)
+            st.success("🎉 آپ کا سین تیار ہے!")
+            st.image(image_url, caption="Generated Scene Visual", use_column_width=True)
     else:
-        st.error("براہِ کرم پہلے ویڈیو کا پرامپٹ لکھیں۔")
+        st.error("براہِ کرم پہلے سادہ پرامپٹ لکھیں۔")
+
